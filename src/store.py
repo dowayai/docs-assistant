@@ -1,5 +1,4 @@
 """FR-03, FR-04, FR-05: ембедінги і векторна база (Chroma)."""
-import hashlib
 
 import chromadb
 from sentence_transformers import SentenceTransformer
@@ -35,7 +34,7 @@ def add_chunks(chunks: list[Chunk]) -> int:
     if not chunks:
         return 0
     # NFR-02: детермінований id => повторна індексація не дублює фрагменти
-    ids = [hashlib.sha1(f"{c.source}|{c.section}|{c.text}".encode()).hexdigest() for c in chunks]
+    ids = [c.id for c in chunks]
     collection().upsert(
         ids=ids,
         documents=[c.text for c in chunks],

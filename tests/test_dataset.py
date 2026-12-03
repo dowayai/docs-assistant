@@ -1,0 +1,38 @@
+import json
+
+from src import dataset
+from src.ingest import Chunk
+
+LONG = " ".join(["dokumentacja"] * 60)
+
+
+def _chunks(n_files=10, per_file=3):
+    return [Chunk(f"{LONG} {f}-{i}", f"f{f}.md", f"S{i}") for f in range(n_files) for i in range(per_file)]
+
+
+FAKE = lambda p: json.dumps({"answerable": ["Jak skonfigurować kolekcję w Chroma?", "Jak dodać dokumenty do bazy?"],
+                             "unanswerable": ["Jak wdrożyć Chroma w chmurze AWS?"]})
+
+
+def test_parse_llm_json_handles_fences_and_garbage():
+    ok = dataset.parse_llm_json('```json\n{"answerable": ["Jak to działa w praktyce?"], "unanswerable": []}\n```')
+    assert ok and ok["answerable"] and dataset.parse_llm_json("brak json") is None
+    assert dataset.parse_llm_json('{"answerable": ["za krótkie"]}') is None
+
+
+def test_generate_is_resumable(tmp_path):
+    out = tmp_path / "raw.jsonl"
+    assert dataset.generate_raw(_chunks(), FAKE, out, log=lambda *_: None) == 30
+    assert dataset.generate_raw(_chunks(), FAKE, out, log=lambda *_: None) == 0  # nic nowego
+
+
+def test_nfr05_split_is_by_document_without_leakage(tmp_path):
+    out = tmp_path / "raw.jsonl"
+    dataset.generate_raw(_chunks(), FAKE, out, log=lambda *_: None)
+    recs = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines()]
+    rows = dataset.make_rows(recs)
+    srcs = {sp: {r["source"] for r in rs if r["source"]} for sp, rs in rows.items()}
+    assert not (srcs["train"] & srcs["test"]) and not (srcs["train"] & srcs["val"]) and not (srcs["val"] & srcs["test"])
+    q = {sp: {r["query"] for r in rs if r["kind"] == "off_topic"} for sp, rs in rows.items()}
+    assert not (q["train"] & q["test"])
+    assert {r["kind"] for r in rows["train"]} == {"answerable", "same_topic_unanswerable", "off_topic"}

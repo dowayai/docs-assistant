@@ -1,7 +1,8 @@
-.env
-__pycache__/
-*.pyc
 .venv/
-venv/
+__pycache__/
+.pytest_cache/
 data/chroma/
-.streamlit/secrets.toml
+data/docs/
+data/dataset/raw.jsonl
+data/feedback.jsonl
+.env

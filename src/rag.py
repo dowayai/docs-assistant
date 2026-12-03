@@ -1,37 +1,37 @@
-"""FR-06, FR-07: побудова промпту, відмова за браку підстав, виклик LLM."""
-from src import config
+"""FR-06, FR-07, FR-10, FR-11, FR-12: prompt, odmowa przy braku podstaw, wywołanie LLM."""
+from src import config, llm_providers
 
 
 def _search(question: str) -> list[dict]:
-    from src import store  # ледачий імпорт: тести не завантажують модель ембедінгів
+    from src import store  # leniwy import: testy nie ładują modelu embeddingów
     return store.search(question)
 
 
 SYSTEM = (
-    "Ти асистент до технічної документації. Відповідай ЛИШЕ на основі наданих фрагментів. "
-    "Після кожного твердження вказуй номер джерела у квадратних дужках, напр. [1]. "
-    f"Якщо у фрагментах немає відповіді, напиши дослівно: {config.NO_ANSWER} "
-    "Відповідай мовою питання."
+    "Jesteś asystentem do dokumentacji technicznej. Odpowiadaj WYŁĄCZNIE na podstawie podanych "
+    "fragmentów (mogą być po angielsku). Odpowiadaj w języku pytania. Po każdym twierdzeniu podaj "
+    "numer źródła w nawiasie kwadratowym, np. [1]. Jeśli fragmenty nie zawierają odpowiedzi, "
+    f"napisz dokładnie: {config.NO_ANSWER}"
 )
 
 
 def build_prompt(question: str, hits: list[dict]) -> str:
     ctx = "\n\n".join(f"[{i}] ({h['source']}, {h['section']})\n{h['text']}"
                       for i, h in enumerate(hits, 1))
-    return f"Фрагменти документації:\n\n{ctx}\n\nПитання: {question}"
+    return f"Fragmenty dokumentacji:\n\n{ctx}\n\nPytanie: {question}"
 
 
 def call_llm(prompt: str) -> str:
-    import anthropic  # ключ береться зі змінної ANTHROPIC_API_KEY
-    msg = anthropic.Anthropic().messages.create(
-        model=config.LLM_MODEL, max_tokens=800, system=SYSTEM,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return "".join(b.text for b in msg.content if b.type == "text")
+    return llm_providers.generate(prompt, system=SYSTEM)
 
 
-def answer(question: str, llm=call_llm) -> dict:
+def answer(question: str, llm=call_llm, gate=None, reranker=None) -> dict:
+    """gate(question, hits) -> bool  – własny klasyfikator (FR-10), opcjonalny.
+    reranker(question, hits) -> hits – własny reranker (FR-11), opcjonalny."""
     hits = [h for h in _search(question) if h["distance"] <= config.MAX_DISTANCE]
-    if not hits:  # FR-07 AC1: LLM не викликається
+    if reranker and hits:
+        hits = reranker(question, hits)
+    hits = hits[:config.CONTEXT_K]
+    if not hits or (gate and not gate(question, hits)):  # FR-07: LLM nie jest wywoływany
         return {"answer": config.NO_ANSWER, "sources": []}
     return {"answer": llm(build_prompt(question, hits)), "sources": hits}

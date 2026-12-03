@@ -1,8 +1,10 @@
-# Засади проєкту (constitution)
+# Zasady projektu (constitution) – Archiwista
 
-1. Специфікація — джерело істини. Код і тести виводяться зі `specs/01-spec.md`; зміна поведінки = спершу зміна специфікації.
-2. Кожна вимога має ідентифікатор (FR-xx / NFR-xx), критерії приймання (AC) і хоча б один тест або питання в `eval/`.
-3. Відповіді асистента спираються лише на знайдені фрагменти документації; за браку підстав — явна відмова.
-4. Кожна відповідь містить цитування джерел (файл + розділ).
-5. Конфігурація (модель, база, параметри чанкінгу) — в `src/config.py`/змінних середовища, не в коді логіки.
-6. Зміни специфікації фіксуються у `specs/CHANGELOG.md` з обґрунтуванням (матеріал для розділу 5.5 праці).
+1. Specyfikacja jest źródłem prawdy. Kod i testy wynikają z `specs/01-spec.md`; zmiana zachowania = najpierw zmiana specyfikacji.
+2. Każde wymaganie ma identyfikator (FR-xx / NFR-xx), kryteria akceptacji (AC) i co najmniej jeden test lub pytanie w `eval/`.
+3. Odpowiedzi opierają się wyłącznie na znalezionych fragmentach dokumentacji; przy braku podstaw system odmawia.
+4. Każda odpowiedź zawiera cytowanie źródeł (plik + sekcja). Nie twierdzimy, że system „nie halucynuje" – mierzymy to (faithfulness).
+5. Generator tekstu jest wymiennym modułem (FR-12). Wartość projektu leży w przetwarzaniu dokumentów, własnych modelach (klasyfikator, reranker), trybie nauki i ewaluacji.
+6. Tryb on-premise nie wysyła danych poza komputer użytkownika (NFR-04) – i jest to testowane.
+7. Konfiguracja w `src/config.py` / zmiennych środowiska, nie w logice.
+8. Zmiany specyfikacji zapisujemy w `specs/CHANGELOG.md` z uzasadnieniem (materiał do rozdz. 5.5 pracy).

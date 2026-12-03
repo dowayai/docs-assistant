@@ -1,9 +1,23 @@
-# Асистент до технічної документації (RAG + Spec-Driven Development)
+# Archiwista – asystent dokumentacji technicznej (RAG + Spec-Driven Development)
 
-Порядок роботи: `specs/` → план/завдання → `src/` → `tests/` + `eval/`.
+Kolejność pracy: `specs/` → plan/zadania → `src/` → `tests/` + `eval/`.
 
-## Запуск
+## Instalacja
+    python -m venv .venv
+    .venv\Scripts\activate          # Linux/Mac: source .venv/bin/activate
     pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=...   # або змінити src/rag.py:call_llm на локальну модель
-    streamlit run app.py
     pytest
+
+## Korpus i zbiór danych
+    python -m scripts.fetch_corpus                         # dokumentacja Chroma -> data/docs/chroma
+    # tryb demo (API):  set LLM_PROVIDER=gemini  oraz  set GEMINI_API_KEY=...
+    # tryb lokalny:     ollama pull qwen2.5:7b   (LLM_PROVIDER=ollama to wartość domyślna)
+    python -m scripts.build_dataset generate --limit 20    # próba na 20 fragmentach
+    python -m scripts.build_dataset generate --sleep 4     # pełna generacja (wznawialna)
+    python -m scripts.build_dataset split                  # train/val/test po plikach
+
+## Uruchomienie aplikacji
+    streamlit run app.py
+
+Uwaga: przy pierwszym uruchomieniu model embeddingów jest pobierany z Hugging Face (potrzebny internet).
+Nazwa modelu Gemini (`GEMINI_MODEL`) i Ollama (`OLLAMA_MODEL`) jest konfigurowalna – sprawdź aktualne nazwy.
