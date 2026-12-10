@@ -108,7 +108,7 @@ for i, turn in enumerate(st.session_state.history):
                         st.caption(f"**Plik:** {s['source']} | **Sekcja:** {s['section']}")
                         st.markdown(f"> {s['text']}")
 
-if q := st.chat_input("Zadaj pytanie do dokumentacji"):
+if q := st.chat_input("Drukuj..."):
     t0 = time.time()
     try:
         res = rag.answer(q)
