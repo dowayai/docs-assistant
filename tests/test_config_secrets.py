@@ -12,7 +12,5 @@ def test_key_from_environment(monkeypatch):
 def test_missing_key_fails_fast_without_retries(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    monkeypatch.setattr(config, "LLM_PROVIDER", "gemini")
-    pytest.importorskip("google.genai")
     with pytest.raises(llm_providers.MissingKey):
         llm_providers.generate("pytanie")
