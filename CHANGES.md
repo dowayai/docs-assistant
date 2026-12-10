@@ -1,0 +1,11 @@
+# Lista zmian (po kolei) – co dodawano i w jakich plikach
+
+Przy każdej aktualizacji dopisuję tu wpis. Po skopiowaniu plików do repozytorium `git status` pokazuje to samo, co lista poniżej.
+
+- **U1** – szkielet: `specs/` (zasady, specyfikacja v0.1), `src/` (ingest, store, rag, config), `app.py`, `tests/`.
+- **U2** – specyfikacja v0.2 (`specs/01-spec.md`), wymienny LLM (`src/llm_providers.py`), MDX w `src/ingest.py`, skrypty zbioru danych (`src/dataset.py`, `scripts/build_dataset.py`, `scripts/fetch_corpus.py`), `app.py` po polsku.
+- **U3** – własny BM25 (`src/bm25.py`), metryki (`src/metrics.py`), ewaluacja bazowa (`scripts/eval_retrieval.py`).
+- **U4** – nowe cięcie tekstu (bloki kodu), poprawiony prompt pytań, weryfikacja pytań „bez odpowiedzi” (`verify` w `scripts/build_dataset.py`, `src/dataset.py`).
+- **U5** – PDF: numer strony zamiast „(początek)”, usuwanie powtarzających się nagłówków, cięcie na granicy słowa (`src/ingest.py`); ręczny zestaw pytań (`eval/manual_idanrv.jsonl`, `scripts/eval_manual.py`); powód odmowy `refused_by` (`src/rag.py`, `app.py`).
+- **U6** – usunięto oceny odpowiedzi z interfejsu (`app.py`); szkic specyfikacji v0.3 (`specs/01-spec.md`, `specs/CHANGELOG.md`).
+- **U7** – klucz API także ze Streamlit Secrets, komunikat o braku klucza (`src/config.py`, `src/llm_providers.py`, `app.py`, `tests/test_config_secrets.py`).

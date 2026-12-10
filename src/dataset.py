@@ -23,8 +23,12 @@ Plik: <<SOURCE>>, sekcja: <<SECTION>>
 Napisz po polsku pytania, jakie zadałby pracownik, który NIE widział tego fragmentu:
 - "answerable": <<N>> różne pytania, na które odpowiedź znajduje się w tym fragmencie,
 - "unanswerable": 1 pytanie z tej samej dziedziny, na które ten fragment NIE odpowiada.
-Zasady: pytania mają być zrozumiałe bez fragmentu (nie pisz "w tekście", "we fragmencie"),
-konkretne, naturalne, 10-200 znaków. Odpowiedz WYŁĄCZNIE obiektem JSON:
+Zasady:
+- pytania mają być zrozumiałe bez fragmentu (nie pisz "w tekście", "we fragmencie"), naturalne, 10-200 znaków;
+- każde pytanie dotyczy innego faktu; nie pytaj, gdzie znaleźć link, notebook lub stronę;
+- zachowaj angielskie terminy techniczne tak, jak w dokumentacji (np. collection, embedding, fork, query), nie tłumacz ich na siłę;
+- pytanie "unanswerable" ma dotyczyć konkretnego szczegółu (liczba, limit, cena, wersja, ograniczenie), którego ten fragment na pewno nie podaje.
+Odpowiedz WYŁĄCZNIE obiektem JSON:
 {"answerable": ["...", "..."], "unanswerable": ["..."]}"""
 
 OFF_TOPIC = [
@@ -106,6 +110,31 @@ def generate_raw(chunks: list[Chunk], llm, out_path: Path, per_chunk: int = 3,
                 log(f"[{i}/{len(todo)}] zapisano {written}")
             time.sleep(sleep)
     return written
+
+
+VERIFY_PROMPT = """Pytanie użytkownika: <<Q>>
+
+Fragmenty dokumentacji:
+<<CTX>>
+
+Czy KTÓRYKOLWIEK z fragmentów zawiera odpowiedź na to pytanie (choćby częściową, konkretną)?
+Odpowiedz WYŁĄCZNIE obiektem JSON: {"answered": true} albo {"answered": false}"""
+
+
+def verify_record(rec: dict, search, llm, top_k: int = 5) -> dict:
+    """Usuwa z 'unanswerable' pytania, na które odpowiada jakikolwiek fragment korpusu.
+    search(query, k) -> lista słowników z kluczem 'text'. Przy niejasnej odpowiedzi pytanie jest odrzucane."""
+    kept, dropped = [], []
+    for q in rec["unanswerable"]:
+        ctx = "\n\n".join(f"[{i}] {h['text']}" for i, h in enumerate(search(q, top_k), 1))
+        raw = llm(VERIFY_PROMPT.replace("<<Q>>", q).replace("<<CTX>>", ctx))
+        a, b = raw.find("{"), raw.rfind("}")
+        try:
+            answered = json.loads(raw[a:b + 1]).get("answered") if a >= 0 and b > a else True
+        except json.JSONDecodeError:
+            answered = True
+        (dropped if answered is not False else kept).append(q)
+    return {**rec, "unanswerable": kept, "unanswerable_dropped": dropped}
 
 
 def split_sources(sources: list[str], seed: int = 42, ratios=(0.7, 0.15, 0.15)) -> dict[str, str]:

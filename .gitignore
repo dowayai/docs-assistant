@@ -6,3 +6,4 @@ data/docs/
 data/dataset/raw.jsonl
 data/feedback.jsonl
 .env
+.streamlit/secrets.toml

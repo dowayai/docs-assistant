@@ -32,3 +32,21 @@ def test_fr01_mdx_is_cleaned(tmp_path: Path):  # FR-01 AC1 (MDX)
     f = tmp_path / "a.mdx"
     f.write_text(raw, encoding="utf-8")
     assert "Ważne" in read_text(f)
+
+
+def test_fr02_code_block_is_not_split_mid_block():
+    code = "```python\n" + "\n".join(f"line_{i} = {i}" for i in range(40)) + "\n```"
+    md = "# T\n" + ("Tekst wprowadzający. " * 30) + "\n\n" + code + "\n\n" + ("Koniec. " * 60)
+    chunks = chunk_text(md, "a.md", max_chars=900, overlap=50)
+    assert len(chunks) >= 2
+    assert all(c.text.count("```") % 2 == 0 for c in chunks)
+
+
+def test_fr02_plain_text_is_not_cut_mid_word():  # PDF bez akapitów
+    words = [f"slowo{i}" for i in range(400)]
+    text = " ".join(words)
+    from src.ingest import _split_long
+    parts = _split_long(text, 300, 60)
+    assert len(parts) > 3 and all(len(p) <= 300 for p in parts)
+    allowed = set(words)
+    assert all(p.split()[0] in allowed and p.split()[-1] in allowed for p in parts)

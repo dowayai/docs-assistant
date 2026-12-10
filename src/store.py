@@ -49,5 +49,5 @@ def search(question: str, k: int = config.TOP_K) -> list[dict]:
     if col.count() == 0:
         return []
     res = col.query(query_embeddings=[embed_query(question)], n_results=min(k, col.count()))
-    return [{"text": d, "distance": dist, **meta}
-            for d, dist, meta in zip(res["documents"][0], res["distances"][0], res["metadatas"][0])]
+    return [{"id": i, "text": d, "distance": dist, **meta}
+            for i, d, dist, meta in zip(res["ids"][0], res["documents"][0], res["distances"][0], res["metadatas"][0])]

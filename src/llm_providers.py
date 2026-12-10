@@ -7,6 +7,10 @@ import urllib.request
 from src import config
 
 
+class MissingKey(RuntimeError):
+    """Brak klucza API – nie ma sensu ponawiać."""
+
+
 def is_local() -> bool:
     return config.LLM_PROVIDER == "ollama"
 
@@ -26,7 +30,10 @@ def _ollama(prompt: str, system: str | None, temperature: float, max_tokens: int
 def _gemini(prompt: str, system: str | None, temperature: float, max_tokens: int) -> str:
     from google import genai
     from google.genai import types
-    client = genai.Client()  # klucz z GEMINI_API_KEY lub GOOGLE_API_KEY
+    key = config.gemini_key()
+    if not key:
+        raise MissingKey("Brak klucza GEMINI_API_KEY (zmienna środowiska lub Secrets w Streamlit Cloud).")
+    client = genai.Client(api_key=key)
     resp = client.models.generate_content(
         model=config.GEMINI_MODEL, contents=prompt,
         config=types.GenerateContentConfig(system_instruction=system, temperature=temperature,
@@ -42,6 +49,8 @@ def generate(prompt: str, system: str | None = None, temperature: float = 0.2,
     for attempt in range(retries):
         try:
             return fn(prompt, system, temperature, max_tokens)
+        except MissingKey:
+            raise
         except Exception:
             if attempt == retries - 1:
                 raise

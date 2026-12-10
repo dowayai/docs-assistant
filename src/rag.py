@@ -32,6 +32,10 @@ def answer(question: str, llm=call_llm, gate=None, reranker=None) -> dict:
     if reranker and hits:
         hits = reranker(question, hits)
     hits = hits[:config.CONTEXT_K]
-    if not hits or (gate and not gate(question, hits)):  # FR-07: LLM nie jest wywoływany
-        return {"answer": config.NO_ANSWER, "sources": []}
-    return {"answer": llm(build_prompt(question, hits)), "sources": hits}
+    if not hits:  # FR-07: LLM nie jest wywoływany
+        return {"answer": config.NO_ANSWER, "sources": [], "refused_by": "no_hits"}
+    if gate and not gate(question, hits):
+        return {"answer": config.NO_ANSWER, "sources": [], "refused_by": "gate"}
+    text = llm(build_prompt(question, hits))
+    refused = text.strip().startswith(config.NO_ANSWER[:25])  # model sam uznał, że brak odpowiedzi
+    return {"answer": text, "sources": hits, "refused_by": "llm" if refused else None}

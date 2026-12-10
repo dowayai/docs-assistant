@@ -21,3 +21,7 @@ Kolejność pracy: `specs/` → plan/zadania → `src/` → `tests/` + `eval/`.
 
 Uwaga: przy pierwszym uruchomieniu model embeddingów jest pobierany z Hugging Face (potrzebny internet).
 Nazwa modelu Gemini (`GEMINI_MODEL`) i Ollama (`OLLAMA_MODEL`) jest konfigurowalna – sprawdź aktualne nazwy.
+
+## Metryki bazowe (po wygenerowaniu zbioru danych)
+    python -m scripts.eval_retrieval --split val           # BM25 vs wektory vs RRF + kalibracja progu
+    # wynik: eval/results/baseline_val.json (test uruchamiamy dopiero na końcu: --split test)

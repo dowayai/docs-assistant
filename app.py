@@ -1,5 +1,4 @@
-"""FR-08, FR-09: interfejs Streamlit."""
-import json
+"""FR-08: interfejs Streamlit."""
 import tempfile
 import time
 from pathlib import Path
@@ -15,7 +14,7 @@ st.title("Archiwista – asystent dokumentacji technicznej")
 with st.sidebar:
     st.header("Dokumenty")
     files = st.file_uploader("Wgraj pliki", type=[e.strip(".") for e in SUPPORTED],
-                            accept_multiple_files=True)
+                             accept_multiple_files=True)
     if st.button("Indeksuj") and files:
         total = 0
         for f in files:
@@ -32,6 +31,8 @@ with st.sidebar:
         st.success("Tryb on-premise: model lokalny")
     else:
         st.warning("Tryb demo: fragmenty dokumentów trafiają do zewnętrznego API")
+        if config.LLM_PROVIDER == "gemini" and not config.gemini_key():
+            st.error("Brak klucza GEMINI_API_KEY (dodaj go w Secrets i zrestartuj aplikację).")
 
 if "history" not in st.session_state:
     st.session_state.history = []
@@ -40,17 +41,13 @@ for i, turn in enumerate(st.session_state.history):
     st.chat_message("user").write(turn["q"])
     with st.chat_message("assistant"):
         st.write(turn["a"]["answer"])
+        why = {"no_hits": "brak fragmentów w progu odległości", "gate": "odrzucone przez klasyfikator",
+               "llm": "model uznał, że fragmenty nie zawierają odpowiedzi"}.get(turn["a"].get("refused_by"))
+        if why:
+            st.caption(f"Powód odmowy: {why}")
         for n, s in enumerate(turn["a"]["sources"], 1):
             with st.expander(f"[{n}] {s['source']} – {s['section']}"):
                 st.write(s["text"])
-        c1, c2, _ = st.columns([1, 1, 8])
-        for col, label, val in ((c1, "👍", 1), (c2, "👎", -1)):
-            if col.button(label, key=f"fb{i}{val}"):
-                Path(config.FEEDBACK_PATH).parent.mkdir(parents=True, exist_ok=True)
-                with open(config.FEEDBACK_PATH, "a", encoding="utf-8") as fh:
-                    fh.write(json.dumps({"q": turn["q"], "a": turn["a"]["answer"], "rating": val},
-                                        ensure_ascii=False) + "\n")
-                st.toast("Dziękuję za ocenę")
 
 if q := st.chat_input("Zadaj pytanie do dokumentacji"):
     t0 = time.time()

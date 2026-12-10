@@ -36,3 +36,12 @@ def test_nfr05_split_is_by_document_without_leakage(tmp_path):
     q = {sp: {r["query"] for r in rs if r["kind"] == "off_topic"} for sp, rs in rows.items()}
     assert not (q["train"] & q["test"])
     assert {r["kind"] for r in rows["train"]} == {"answerable", "same_topic_unanswerable", "off_topic"}
+
+
+def test_verify_drops_questions_answered_elsewhere():
+    rec = {"chunk_id": "c", "unanswerable": ["Jaki jest limit forków?", "Ile kosztuje plan Enterprise?"]}
+    search = lambda q, k: [{"text": "limit forków to 256" if "limit" in q else "brak informacji"}]
+    llm = lambda p: '{"answered": true}' if "256" in p else '{"answered": false}'
+    out = dataset.verify_record(rec, search, llm)
+    assert out["unanswerable"] == ["Ile kosztuje plan Enterprise?"] and len(out["unanswerable_dropped"]) == 1
+    assert dataset.verify_record(rec, search, lambda p: "bełkot")["unanswerable"] == []  # niejasne => odrzucone
