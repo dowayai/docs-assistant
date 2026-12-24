@@ -9,3 +9,4 @@ Przy każdej aktualizacji dopisuję tu wpis. Po skopiowaniu plików do repozytor
 - **U5** – PDF: numer strony zamiast „(początek)”, usuwanie powtarzających się nagłówków, cięcie na granicy słowa (`src/ingest.py`); ręczny zestaw pytań (`eval/manual_idanrv.jsonl`, `scripts/eval_manual.py`); powód odmowy `refused_by` (`src/rag.py`, `app.py`).
 - **U6** – usunięto oceny odpowiedzi z interfejsu (`app.py`); szkic specyfikacji v0.3 (`specs/01-spec.md`, `specs/CHANGELOG.md`).
 - **U7** – klucz API także ze Streamlit Secrets, komunikat o braku klucza (`src/config.py`, `src/llm_providers.py`, `app.py`, `tests/test_config_secrets.py`).
+- **U8** – plan techniczny i lista zadań SDD (`specs/02-plan.md`, `specs/03-tasks.md`), generator macierzy śledzenia (`scripts/traceability.py`, wynik `specs/04-traceability.md`), test prywatności trybu lokalnego NFR-04 (`tests/test_nfr04_privacy.py`).
