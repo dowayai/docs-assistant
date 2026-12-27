@@ -27,6 +27,7 @@ Zasady:
 - pytania mają być zrozumiałe bez fragmentu (nie pisz "w tekście", "we fragmencie"), naturalne, 10-200 znaków;
 - każde pytanie dotyczy innego faktu; nie pytaj, gdzie znaleźć link, notebook lub stronę;
 - zachowaj angielskie terminy techniczne tak, jak w dokumentacji (np. collection, embedding, fork, query), nie tłumacz ich na siłę;
+- w pytaniach o kod lub konfigurację wskaż konkretną technologię, SDK lub narzędzie z fragmentu; nie pytaj, gdzie kliknąć, aby skopiować klucz API, ani o wartości przykładowych identyfikatorów;
 - pytanie "unanswerable" ma dotyczyć konkretnego szczegółu (liczba, limit, cena, wersja, ograniczenie), którego ten fragment na pewno nie podaje.
 Odpowiedz WYŁĄCZNIE obiektem JSON:
 {"answerable": ["...", "..."], "unanswerable": ["..."]}"""
@@ -82,12 +83,17 @@ def build_prompt(c: Chunk, per_chunk: int) -> str:
 
 
 def generate_raw(chunks: list[Chunk], llm, out_path: Path, per_chunk: int = 3,
-                 sleep: float = 0.0, limit: int | None = None, log=print) -> int:
-    """Generuje pytania dla fragmentów; wznawialne (pomija już zapisane chunk_id)."""
+                 sleep: float = 0.0, limit: int | None = None, log=print, error_sleep: float = 30.0) -> int:
+    """Generuje pytania dla fragmentów; wznawialne (pomija już zapisane chunk_id).
+    Przy błędzie API (np. limit 429) robi dłuższą pauzę, zamiast przelatywać przez kolejne fragmenty."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
     if out_path.exists():
         done = {json.loads(l)["chunk_id"] for l in out_path.read_text(encoding="utf-8").splitlines() if l}
+    stale = done - {c.id for c in chunks}
+    if stale:
+        raise ValueError(f"{out_path} zawiera {len(stale)} rekordów ze starego podziału na fragmenty "
+                         f"(inne identyfikatory). Usuń plik albo uruchom z --fresh, żeby nie mieszać dwóch wersji.")
     todo = [c for c in chunks if usable_chunk(c) and c.id not in done]
     if limit:
         todo = todo[:limit]
@@ -97,10 +103,12 @@ def generate_raw(chunks: list[Chunk], llm, out_path: Path, per_chunk: int = 3,
             try:
                 parsed = parse_llm_json(llm(build_prompt(c, per_chunk)))
             except Exception as e:
-                log(f"[{i}/{len(todo)}] błąd LLM: {e}")
+                log(f"[{i}/{len(todo)}] błąd LLM: {e} – pauza {error_sleep:.0f} s")
+                time.sleep(error_sleep)
                 continue
             if parsed is None:
                 log(f"[{i}/{len(todo)}] niepoprawna odpowiedź – pomijam")
+                time.sleep(sleep)
                 continue
             fh.write(json.dumps({"chunk_id": c.id, "source": c.source, "section": c.section,
                                  "text": c.text, **parsed}, ensure_ascii=False) + "\n")
@@ -110,6 +118,30 @@ def generate_raw(chunks: list[Chunk], llm, out_path: Path, per_chunk: int = 3,
                 log(f"[{i}/{len(todo)}] zapisano {written}")
             time.sleep(sleep)
     return written
+
+
+def _tokens(q: str) -> frozenset:
+    return frozenset(w for w in re.findall(r"\w+", q.lower()) if len(w) > 2)
+
+
+def dedupe_records(records: list[dict], threshold: float = 0.8) -> tuple[list[dict], int]:
+    """Usuwa prawie identyczne pytania (podobieństwo Jaccarda słów >= threshold), osobno dla pytań z odpowiedzią i bez.
+    Zostaje pierwsze wystąpienie. Zapobiega np. dziesiątkom powtórzeń tego samego pytania o limity z podobnych fragmentów."""
+    dropped = 0
+    out = [dict(r) for r in records]
+    for key in ("answerable", "unanswerable"):
+        seen: list[frozenset] = []
+        for r in out:
+            kept = []
+            for q in r[key]:
+                t = _tokens(q)
+                if t and any(len(t & u) / len(t | u) >= threshold for u in seen):
+                    dropped += 1
+                    continue
+                seen.append(t)
+                kept.append(q)
+            r[key] = kept
+    return out, dropped
 
 
 VERIFY_PROMPT = """Pytanie użytkownika: <<Q>>

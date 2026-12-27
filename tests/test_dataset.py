@@ -45,3 +45,32 @@ def test_verify_drops_questions_answered_elsewhere():
     out = dataset.verify_record(rec, search, llm)
     assert out["unanswerable"] == ["Ile kosztuje plan Enterprise?"] and len(out["unanswerable_dropped"]) == 1
     assert dataset.verify_record(rec, search, lambda p: "bełkot")["unanswerable"] == []  # niejasne => odrzucone
+
+
+def test_generate_refuses_to_mix_old_and_new_chunking(tmp_path):
+    import pytest
+    out = tmp_path / "raw.jsonl"
+    dataset.generate_raw(_chunks(2, 2), FAKE, out, log=lambda *_: None)
+    other = [Chunk(LONG + " inny podział", "x.md", "S")]
+    with pytest.raises(ValueError):
+        dataset.generate_raw(other, FAKE, out, log=lambda *_: None)
+
+
+def test_error_triggers_pause_not_a_race(tmp_path, monkeypatch):
+    pauses = []
+    monkeypatch.setattr(dataset.time, "sleep", lambda s: pauses.append(s))
+
+    def boom(prompt):
+        raise RuntimeError("429")
+
+    dataset.generate_raw(_chunks(1, 2), boom, tmp_path / "raw.jsonl", log=lambda *_: None, error_sleep=7)
+    assert pauses == [7, 7]
+
+
+def test_dedupe_removes_near_duplicate_questions():
+    recs = [{"chunk_id": "a", "source": "m.mdx", "answerable": ["Jak zdobyć klucz API w Chroma Cloud?"],
+             "unanswerable": ["Jaki jest limit zapytań na minutę w Chroma MCP?"]},
+            {"chunk_id": "b", "source": "m.mdx", "answerable": ["Jak zdobyć klucz API w Chroma Cloud?"],
+             "unanswerable": ["Jaki jest limit zapytań na minutę w serwerze Chroma MCP?", "Ile kosztuje plan Team?"]}]
+    out, dropped = dataset.dedupe_records(recs)
+    assert dropped == 2 and out[1]["unanswerable"] == ["Ile kosztuje plan Team?"] and out[1]["answerable"] == []

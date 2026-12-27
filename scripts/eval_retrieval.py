@@ -34,9 +34,7 @@ def main():
     pos = [r for r in rows if r["label"] == 1 and r["chunk_id"] in chunks]
 
     print(f"Korpus: {len(chunks)} fragmentów; pytań z odpowiedzią ({a.split}): {len(pos)}")
-    if store.collection().count() < len(chunks):
-        print("Indeksuję fragmenty w Chroma (jednorazowo)...")
-        store.add_chunks(list(chunks.values()))
+    print("Synchronizuję indeks Chroma z aktualnym podziałem:", store.sync_index(list(chunks.values())))
     bm25 = BM25().fit([c.text for c in chunks.values()], list(chunks.keys()))
 
     def run(queries):

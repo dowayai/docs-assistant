@@ -1,7 +1,6 @@
 """FR-03, FR-04, FR-05: ембедінги і векторна база (Chroma)."""
 
 import chromadb
-from sentence_transformers import SentenceTransformer
 
 from src import config
 from src.ingest import Chunk
@@ -9,9 +8,10 @@ from src.ingest import Chunk
 _model = None
 
 
-def _embedder() -> SentenceTransformer:
+def _embedder():
     global _model
     if _model is None:
+        from sentence_transformers import SentenceTransformer  # leniwy import: ciężka zależność
         _model = SentenceTransformer(config.EMBEDDING_MODEL)
     return _model
 
@@ -42,6 +42,20 @@ def add_chunks(chunks: list[Chunk]) -> int:
         metadatas=[{"source": c.source, "section": c.section} for c in chunks],
     )
     return len(chunks)
+
+
+def sync_index(chunks: list[Chunk]) -> dict:
+    """Doprowadza indeks do aktualnej listy fragmentów: usuwa stare (po zmianie dzielenia) i dodaje brakujące."""
+    col = collection()
+    wanted = {c.id: c for c in chunks}
+    have = set(col.get(include=[])["ids"])
+    extra = list(have - wanted.keys())
+    for i in range(0, len(extra), 500):
+        col.delete(ids=extra[i:i + 500])
+    missing = [c for cid, c in wanted.items() if cid not in have]
+    for i in range(0, len(missing), 200):
+        add_chunks(missing[i:i + 200])
+    return {"removed": len(extra), "added": len(missing)}
 
 
 def search(question: str, k: int = config.TOP_K) -> list[dict]:
