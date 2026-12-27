@@ -13,7 +13,7 @@
 | FR-09 | – | – | usunięte |
 | FR-10 | MUST | eval/ | eval/ręcznie (do wykonania) |
 | FR-11 | MUST | eval/ | eval/ręcznie (do wykonania) |
-| FR-12 | MUST | tests, eval/ | eval/ręcznie (do wykonania) |
+| FR-12 | MUST | tests/test_config_secrets.py, eval/ | test: test_config_secrets.py |
 | FR-13 | SHOULD | scenariusz ręczny | eval/ręcznie (do wykonania) |
 | FR-14 | SHOULD | tests, ocena ręczna | BRAK weryfikacji |
 | FR-15 | SHOULD | tests, ocena ręczna | BRAK weryfikacji |
@@ -21,8 +21,8 @@
 | FR-17 | COULD | eval/ | eval/ręcznie (do wykonania) |
 | NFR-01 | – | NFR-01: parametry (modele, k, progi, dostawca LLM) konfigurowalne bez zmiany kodu. | BRAK weryfikacji |
 | NFR-02 | – | NFR-02: ponowna indeksacja tych samych plików nie duplikuje fragmentów. | BRAK weryfikacji |
-| NFR-03 | – | NFR-03: odpowiedź na pytanie w trybie lokalnym w rozsądnym czasie; czas jest mierzony (NFR | BRAK weryfikacji |
-| NFR-04 | MUST | **NFR-04 (prywatność on-premise):** przy `LLM_PROVIDER=ollama`, z wstępnie pobranymi model | test: test_nfr04_privacy.py |
+| NFR-03 | – | NFR-03: odpowiedź na pytanie w rozsądnym czasie; czas jest mierzony (NFR-07). | BRAK weryfikacji |
+| NFR-04 | MUST | **NFR-04 (ochrona kluczy i danych):** klucze API wyłącznie w zmiennych środowiska lub Stre | test: test_nfr04_secrets.py |
 | NFR-05 | – | NFR-05: powtarzalność eksperymentów – stałe ziarno, podział zbioru danych **po dokumentach | BRAK weryfikacji |
 | NFR-06 | – | NFR-06: scenariusz PL → EN działa i jest mierzony osobno. | eval/ręcznie (do wykonania) |
 | NFR-07 | – | NFR-07: czas odpowiedzi i liczba źródeł logowane do analizy (rozdz. 6). | BRAK weryfikacji |

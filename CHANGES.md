@@ -10,3 +10,5 @@ Przy każdej aktualizacji dopisuję tu wpis. Po skopiowaniu plików do repozytor
 - **U6** – usunięto oceny odpowiedzi z interfejsu (`app.py`); szkic specyfikacji v0.3 (`specs/01-spec.md`, `specs/CHANGELOG.md`).
 - **U7** – klucz API także ze Streamlit Secrets, komunikat o braku klucza (`src/config.py`, `src/llm_providers.py`, `app.py`, `tests/test_config_secrets.py`).
 - **U8** – plan techniczny i lista zadań SDD (`specs/02-plan.md`, `specs/03-tasks.md`), generator macierzy śledzenia (`scripts/traceability.py`, wynik `specs/04-traceability.md`), test prywatności trybu lokalnego NFR-04 (`tests/test_nfr04_privacy.py`).
+- **U9** – zbiór danych: pauza po błędzie API, odmowa mieszania starego i nowego podziału, usuwanie prawie identycznych pytań, synchronizacja indeksu Chroma (`src/dataset.py`, `src/store.py`, `scripts/build_dataset.py`, `scripts/eval_retrieval.py`, testy).
+- **U10** – usunięto Ollama i `LLM_PROVIDER` (`src/config.py`, `src/llm_providers.py`, `app.py`, `README.md`, `specs/*`); nowy test ochrony kluczy `tests/test_nfr04_secrets.py`; usunięty `tests/test_nfr04_privacy.py`.

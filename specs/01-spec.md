@@ -5,7 +5,7 @@ Priorytety: MUST – rdzeń pracy, SHOULD – planowane, COULD – jeśli starcz
 ## Użytkownicy i scenariusze
 - U1: inżynier szuka odpowiedzi w obszernej dokumentacji technicznej (tryb „Technical").
 - U2: nowa osoba w zespole uczy się materiału (tryb „Learning").
-- U3: firma, która nie może wysyłać dokumentów do chmury, uruchamia system lokalnie (on-premise).
+- U3: zespół firmy korzysta ze wspólnej instancji w sieci, z własnymi dokumentami i historią rozmów (po wdrożeniu FR-18…FR-20).
 
 ## Korpus referencyjny
 Dokumentacja Chroma (angielska, Markdown/MDX, licencja Apache-2.0), pobierana `scripts/fetch_corpus.py` z zapisem wersji (commit). Pytania użytkownika: po polsku (scenariusz PL → EN), dopuszczalnie po angielsku.
@@ -20,11 +20,11 @@ Dokumentacja Chroma (angielska, Markdown/MDX, licencja Apache-2.0), pobierana `s
 | FR-05 | MUST | Wyszukiwanie top-k | AC1: ≤ k fragmentów z odległością i metadanymi | eval/ (Recall@k, MRR) |
 | FR-06 | MUST | Odpowiedź LLM z cytowaniem | AC1: odpowiedź zawiera odwołania [n] do podanych fragmentów | eval/ (poprawność cytowań) |
 | FR-07 | MUST | Odmowa przy braku podstaw | AC1: brak fragmentów lub odrzucenie przez bramkę → stała odpowiedź, LLM nie jest wywoływany | tests/test_rag.py, eval/ |
-| FR-08 | MUST | Interfejs Streamlit | AC1: źródła widoczne z odpowiedzią; AC2: widoczny tryb pracy (lokalny / demo) | scenariusz ręczny |
+| FR-08 | MUST | Interfejs Streamlit | AC1: źródła widoczne z odpowiedzią; AC2: widoczne ostrzeżenie, że pytania i fragmenty trafiają do zewnętrznego API | scenariusz ręczny |
 | FR-09 | – | ~~Ocena odpowiedzi przez użytkownika~~ – usunięte w v0.3 (patrz CHANGELOG) | – | – |
 | FR-10 | MUST | **Własny klasyfikator „czy fragment odpowiada na pytanie"** (bramka) – model wytrenowany w projekcie, wejście: (pytanie, najlepszy fragment) | AC1: raport Accuracy/Precision/Recall/F1 na zbiorze testowym; AC2: porównanie z samym progiem odległości (`MAX_DISTANCE`) | eval/ |
 | FR-11 | MUST | **Własny reranker** – douczony cross-encoder przestawiający kandydatów z wyszukiwania | AC1: MRR i Hit@1/@3 dla: bez rerankera, gotowy reranker, douczony | eval/ |
-| FR-12 | MUST | Wymienny dostawca LLM (Strategy) | AC1: `LLM_PROVIDER` = `ollama` (lokalnie) lub `gemini` (API) bez zmian w kodzie logiki; AC2: porównanie jakości i czasu obu | tests, eval/ |
+| FR-12 | MUST | Cienka warstwa nad modelem generującym (Gemini API) | AC1: model zmienia się konfiguracją (`GEMINI_MODEL`) bez zmian w logice; AC2: brak klucza daje czytelny komunikat bez ponawiania; AC3: błędy limitu są ponawiane z pauzą | tests/test_config_secrets.py, eval/ |
 | FR-13 | SHOULD | Przełącznik trybów Technical / Learning w UI | AC1: oba tryby dostępne z paska bocznego | scenariusz ręczny |
 | FR-14 | SHOULD | Tryb Learning: konspekt sekcji (TextRank) | AC1: 3–5 zdań z sekcji wybranych algorytmem ekstrakcyjnym | tests, ocena ręczna |
 | FR-15 | SHOULD | Tryb Learning: zadania do samosprawdzenia (cloze, pytania) | AC1: zadanie ma poprawną odpowiedź wynikającą z tekstu i natychmiastowe sprawdzenie | tests, ocena ręczna |
@@ -34,8 +34,8 @@ Dokumentacja Chroma (angielska, Markdown/MDX, licencja Apache-2.0), pobierana `s
 ## Wymagania niefunkcjonalne
 - NFR-01: parametry (modele, k, progi, dostawca LLM) konfigurowalne bez zmiany kodu.
 - NFR-02: ponowna indeksacja tych samych plików nie duplikuje fragmentów.
-- NFR-03: odpowiedź na pytanie w trybie lokalnym w rozsądnym czasie; czas jest mierzony (NFR-07).
-- **NFR-04 (prywatność on-premise):** przy `LLM_PROVIDER=ollama`, z wstępnie pobranymi modelami (`HF_HUB_OFFLINE=1`), cały potok (indeksacja → odpowiedź) nie wykonuje połączeń sieciowych poza pętlą zwrotną. AC: test z zablokowanymi gniazdami do adresów innych niż loopback.
+- NFR-03: odpowiedź na pytanie w rozsądnym czasie; czas jest mierzony (NFR-07).
+- **NFR-04 (ochrona kluczy i danych):** klucze API wyłącznie w zmiennych środowiska lub Streamlit Secrets; repozytorium nie zawiera kluczy; `.gitignore` chroni sekrety i dane lokalne; treści pytań nie trafiają do logów serwera. AC: testy `tests/test_nfr04_secrets.py` (skan repozytorium, `.gitignore`, logi).
 - NFR-05: powtarzalność eksperymentów – stałe ziarno, podział zbioru danych **po dokumentach** (bez przecieku train/test), zapisana wersja korpusu i bibliotek.
 - NFR-06: scenariusz PL → EN działa i jest mierzony osobno.
 - NFR-07: czas odpowiedzi i liczba źródeł logowane do analizy (rozdz. 6).
@@ -50,10 +50,10 @@ HTML, wyszukiwanie hybrydowe (BM25 + wektory), OCR skanów PDF, trenowanie włas
 | ID | Pri. | Wymaganie | Kryteria akceptacji (AC) | Weryfikacja |
 |---|---|---|---|---|
 | FR-18 | SHOULD | Logowanie: tryb gościa lub konto Google (OIDC); jeden administrator wskazany w konfiguracji | AC1: gość korzysta bez zapisu historii; AC2: użytkownik Google ma własne konto; AC3: rola administratora zależy od adresu e-mail z listy w sekretach | test jednostkowy logiki ról, scenariusz ręczny |
-| FR-19 | SHOULD | Pamięć czatów dla zalogowanych użytkowników | AC1: historia przetrwa wylogowanie i restart aplikacji (wymaga zewnętrznej bazy w chmurze); AC2: użytkownik może usunąć swoją historię | scenariusz ręczny |
+| FR-19 | SHOULD | Pamięć czatów dla zalogowanych użytkowników | AC1: historia przetrwa wylogowanie i restart aplikacji (wymaga zewnętrznej bazy w chmurze, np. Supabase – do zweryfikowania limitów darmowego planu); AC2: użytkownik może usunąć swoją historię | scenariusz ręczny |
 | FR-20 | MUST (jeśli FR-18) | Izolacja danych użytkowników | AC1: dokumenty i historia przypisane do użytkownika; AC2: użytkownik A nie widzi danych użytkownika B; AC3: wspólny korpus tylko do odczytu, zapis tylko administrator | testy automatyczne izolacji |
-| FR-21 | COULD | Propozycje uzupełnienia dokumentacji (wyszukanie w internecie lub szkic dopisku) po odmowie odpowiedzi | AC1: nic nie trafia do korpusu bez zatwierdzenia użytkownika; AC2: zatwierdzony dopisek ma oznaczenie pochodzenia (URL lub „wygenerowane przez AI”) i jest w osobnej kolekcji; AC3: dostępne tylko w trybie demo (nie w on-premise) | scenariusz ręczny, eval/ |
+| FR-21 | COULD | Propozycje uzupełnienia dokumentacji (wyszukanie w internecie lub szkic dopisku) po odmowie odpowiedzi | AC1: nic nie trafia do korpusu bez zatwierdzenia użytkownika; AC2: zatwierdzony dopisek ma oznaczenie pochodzenia (URL lub „wygenerowane przez AI”) i jest w osobnej kolekcji; AC3: użytkownik jest informowany, że treść zapytania do wyszukiwania w internecie trafia do usług zewnętrznych | scenariusz ręczny, eval/ |
 | FR-22 | SHOULD | Ostrzeżenie o treściach nietekstowych | AC1: dla PDF bez warstwy tekstowej lub z obrazami system wyświetla komunikat, że rysunki/skany nie są analizowane | test na PDF ze skanem |
 | FR-23 | COULD | Analiza obrazów i rysunków (OCR lub model multimodalny) | do zdefiniowania po FR-22 | – |
 | NFR-08 | MUST (jeśli FR-18) | Bezpieczeństwo aplikacji | AC1: klucze tylko w Secrets; AC2: limity typu i rozmiaru plików; AC3: treści pytań nie trafiają do logów serwera; AC4: instrukcja systemowa odporna na polecenia zawarte w dokumentach (testy prompt injection) | testy, przegląd kodu |
-| NFR-09 | MUST (jeśli FR-18) | Przejrzystość przetwarzania danych | AC1: w trybie demo użytkownik widzi, że fragmenty są wysyłane do zewnętrznego API; AC2: poufne dokumenty są przetwarzane wyłącznie w trybie lokalnym; AC3: opis przechowywanych danych osobowych (e-mail, historia) i możliwość ich usunięcia – do zweryfikowania pod kątem RODO z promotorem/uczelnią | przegląd, scenariusz ręczny |
+| NFR-09 | MUST (jeśli FR-18) | Przejrzystość przetwarzania danych | AC1: użytkownik widzi, że fragmenty są wysyłane do zewnętrznego API (Gemini); AC2: w wersji demonstracyjnej dozwolone są tylko dokumenty publiczne (darmowy poziom API może wykorzystywać treści do ulepszania produktów dostawcy – do weryfikacji aktualnych warunków); AC3: opis przechowywanych danych osobowych (e-mail, historia) i możliwość ich usunięcia – do zweryfikowania pod kątem RODO z promotorem/uczelnią | przegląd, scenariusz ręczny |

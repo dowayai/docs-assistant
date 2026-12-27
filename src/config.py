@@ -26,8 +26,7 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
 TOP_K = int(os.getenv("TOP_K", "8"))              # kandydaci z wyszukiwania wektorowego
 CONTEXT_K = int(os.getenv("CONTEXT_K", "3"))      # ile fragmentów trafia do promptu
 MAX_DISTANCE = float(os.getenv("MAX_DISTANCE", "0.45"))  # odległość kosinusowa; do kalibracji w eval/
-FEEDBACK_PATH = os.getenv("FEEDBACK_PATH", "data/feedback.jsonl")
 
-GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-2.5-flash")  # sprawdź aktualną nazwę w dokumentacji Gemini
 
 NO_ANSWER = "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
