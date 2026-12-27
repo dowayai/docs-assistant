@@ -27,6 +27,6 @@ TOP_K = int(os.getenv("TOP_K", "8"))              # kandydaci z wyszukiwania wek
 CONTEXT_K = int(os.getenv("CONTEXT_K", "3"))      # ile fragmentów trafia do promptu
 MAX_DISTANCE = float(os.getenv("MAX_DISTANCE", "0.45"))  # odległość kosinusowa; do kalibracji w eval/
 
-GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-2.5-flash")  # sprawdź aktualną nazwę w dokumentacji Gemini
+GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-3.5-flash-lite")  # sprawdź aktualną nazwę w dokumentacji Gemini
 
 NO_ANSWER = "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
