@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from src.ingest import Chunk
+from src.llm_providers import DailyQuotaExceeded
 
 SYSTEM = "Jesteś ekspertem tworzącym zbiór testowy dla systemu pytań i odpowiedzi do dokumentacji technicznej."
 
@@ -102,6 +103,9 @@ def generate_raw(chunks: list[Chunk], llm, out_path: Path, per_chunk: int = 3,
         for i, c in enumerate(todo, 1):
             try:
                 parsed = parse_llm_json(llm(build_prompt(c, per_chunk)))
+            except DailyQuotaExceeded as e:
+                log(f"[{i}/{len(todo)}] {e} Postęp zapisany – uruchom ponownie (bez --fresh), żeby kontynuować.")
+                break
             except Exception as e:
                 log(f"[{i}/{len(todo)}] błąd LLM: {e} – pauza {error_sleep:.0f} s")
                 time.sleep(error_sleep)

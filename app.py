@@ -6,6 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 from src import config, rag, store
+from src.llm_providers import DailyQuotaExceeded
 from src.ingest import SUPPORTED, load_file
 
 st.set_page_config(page_title="Archiwista", layout="wide")
@@ -50,6 +51,8 @@ if q := st.chat_input("Zadaj pytanie do dokumentacji"):
     t0 = time.time()
     try:
         res = rag.answer(q)
+    except DailyQuotaExceeded:
+        res = {"answer": "Dzienny limit zapytań do modelu został wyczerpany. Spróbuj ponownie później.", "sources": []}
     except Exception as e:  # np. brak klucza API albo przekroczony limit
         res = {"answer": f"Błąd modelu językowego: {e}", "sources": []}
     st.session_state.history.append({"q": q, "a": res})

@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from src import dataset, llm_providers
+from src.llm_providers import DailyQuotaExceeded
 from src.ingest import load_dir
 
 RAW = Path("data/dataset/raw.jsonl")
@@ -58,6 +59,9 @@ def main():
             for i, rec in enumerate(todo, 1):
                 try:
                     out = dataset.verify_record(rec, store.search, llm, a.top_k)
+                except DailyQuotaExceeded as e:
+                    print(f"[{i}/{len(todo)}] {e} Postęp zapisany – uruchom ponownie, żeby kontynuować.")
+                    break
                 except Exception as e:
                     print(f"[{i}/{len(todo)}] błąd LLM: {e} – pauza 30 s")
                     time.sleep(30)

@@ -74,3 +74,17 @@ def test_dedupe_removes_near_duplicate_questions():
              "unanswerable": ["Jaki jest limit zapytań na minutę w serwerze Chroma MCP?", "Ile kosztuje plan Team?"]}]
     out, dropped = dataset.dedupe_records(recs)
     assert dropped == 2 and out[1]["unanswerable"] == ["Ile kosztuje plan Team?"] and out[1]["answerable"] == []
+
+
+def test_daily_quota_stops_generation_instead_of_spinning(tmp_path, monkeypatch):
+    from src.llm_providers import DailyQuotaExceeded
+    pauses = []
+    monkeypatch.setattr(dataset.time, "sleep", lambda s: pauses.append(s))
+    calls = []
+
+    def llm(prompt):
+        calls.append(1)
+        raise DailyQuotaExceeded("limit")
+
+    n = dataset.generate_raw(_chunks(3, 3), llm, tmp_path / "raw.jsonl", log=lambda *_: None)
+    assert n == 0 and len(calls) == 1 and pauses == []

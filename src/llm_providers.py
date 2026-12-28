@@ -8,6 +8,15 @@ class MissingKey(RuntimeError):
     """Brak klucza API – nie ma sensu ponawiać."""
 
 
+class DailyQuotaExceeded(RuntimeError):
+    """Dzienny limit darmowego API wyczerpany – ponawianie przez kilka godzin nie ma sensu."""
+
+
+def _is_daily_quota(e: Exception) -> bool:
+    m = str(e)
+    return "RESOURCE_EXHAUSTED" in m and ("PerDay" in m or "per day" in m.lower())
+
+
 def _call(prompt: str, system: str | None, temperature: float, max_tokens: int) -> str:
     from google import genai
     from google.genai import types
@@ -29,7 +38,11 @@ def generate(prompt: str, system: str | None = None, temperature: float = 0.2,
             return _call(prompt, system, temperature, max_tokens)
         except MissingKey:
             raise
-        except Exception:
+        except Exception as e:
+            if _is_daily_quota(e):
+                raise DailyQuotaExceeded(
+                    "Dzienny limit zapytań do API Gemini został wyczerpany (limit liczony na projekt i model). "
+                    "Poczekaj na reset albo ustaw inny model w GEMINI_MODEL.") from e
             if attempt == retries - 1:
                 raise
             time.sleep(2 ** (attempt + 2))  # limity darmowego API: 4 s, 8 s, ...
