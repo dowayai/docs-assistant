@@ -35,13 +35,13 @@ Dokumentacja Chroma (angielska, Markdown/MDX, licencja Apache-2.0), pobierana `s
 - NFR-01: parametry (modele, k, progi, dostawca LLM) konfigurowalne bez zmiany kodu.
 - NFR-02: ponowna indeksacja tych samych plików nie duplikuje fragmentów.
 - NFR-03: odpowiedź na pytanie w rozsądnym czasie; czas jest mierzony (NFR-07).
-- **NFR-04 (ochrona kluczy i danych):** klucze API wyłącznie w zmiennych środowiska lub Streamlit Secrets; repozytorium nie zawiera kluczy; `.gitignore` chroni sekrety i dane lokalne; treści pytań nie trafiają do logów serwera. AC: testy `tests/test_nfr04_secrets.py` (skan repozytorium, `.gitignore`, logi).
+- **NFR-04 (ochrona kluczy i danych):** klucze API wyłącznie w zmiennych środowiska lub Streamlit Secrets; repozytorium nie zawiera kluczy; `.gitignore` chroni sekrety i dane lokalne; treści pytań nie trafiają do logów serwera. Treści pytań i pobrane fragmenty dokumentów są wysyłane do zewnętrznego API Google Gemini (brak trybu lokalnego/on-premise) – w wersji demo należy używać wyłącznie dokumentów publicznych. AC: testy `tests/test_nfr04_secrets.py` (skan repozytorium, `.gitignore`, logi).
 - NFR-05: powtarzalność eksperymentów – stałe ziarno, podział zbioru danych **po dokumentach** (bez przecieku train/test), zapisana wersja korpusu i bibliotek.
 - NFR-06: scenariusz PL → EN działa i jest mierzony osobno.
 - NFR-07: czas odpowiedzi i liczba źródeł logowane do analizy (rozdz. 6).
 
 ## Zbiór danych (rozdz. 6)
-Pytania PL generowane półautomatycznie (LLM) z fragmentów EN: 3 odpowiadalne + 1 „z tej dziedziny, bez odpowiedzi" na fragment, plus pytania spoza dziedziny. Podział train/val/test po plikach (70/15/15). Ręczna weryfikacja 100–150 rekordów (w tym pytań „bez odpowiedzi", które mogą jednak mieć odpowiedź w innym fragmencie korpusu). Formaty: `data/dataset/{train,val,test}.jsonl`, `stats.json`.
+Pytania PL generowane półautomatycznie (LLM) z fragmentów EN: 3 odpowiadalne + 1 „z tej dziedziny, bez odpowiedzi" na fragment, plus pytania spoza dziedziny. Podział train/val/test po plikach (70/15/15). Ręczna weryfikacja 100–150 rekordów (w tym pytań „bez odpowiedzi", które mogą jednak mieć odpowiedź w innym fragmencie korpusu). Formaty: `data/dataset/{raw,verified,train,val,test}.jsonl`, `stats.json`. Stan faktyczny (2026-12): 720 rekordów (`raw.jsonl`, 716 unikalnych `chunk_id` – duplikaty wyłącznie w `chroma/integrations/frameworks/google-adk.mdx`, brak przecieku między podziałami), odrzucono 85 pytań „bez odpowiedzi” (`verify`), usunięto 27 prawie identycznych pytań; podział po plikach: `train` 2159 (74,8%), `val` 279 (9,7%), `test` 450 (15,6%), łącznie 2888 wierszy. Baseline na `val` (`eval/results/baseline_val.json`): BM25 MRR 0.491, vector MRR 0.649, rrf MRR 0.629; najlepszy próg odległości 0.22 (F1=0.869 vs 0.847 dla „zawsze odpowiadaj”, `MAX_DISTANCE` pozostaje 0.45 jako punkt odniesienia dla FR-10).
 
 ## Poza zakresem v0.2
 HTML, wyszukiwanie hybrydowe (BM25 + wektory), OCR skanów PDF, trenowanie własnego generatywnego LLM.

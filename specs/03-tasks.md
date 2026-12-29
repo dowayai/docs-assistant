@@ -10,10 +10,10 @@ Status: ✔ zrobione · ◐ gotowy kod, nie uruchomiono na prawdziwych danych ·
 | T04 | Interfejs Streamlit | FR-08 | `app.py` | ✔ |
 | T05 | Warstwa nad Gemini API, klucz z Secrets | FR-12 | `src/llm_providers.py` | ✔ |
 | T06 | Demo online ze Streamlit Community Cloud | FR-08, FR-12 | wdrożenie | ✔ |
-| T07 | Generowanie pytań PL do korpusu | FR-10, FR-11 | `scripts/build_dataset.py generate` | ◐ |
-| T08 | Weryfikacja pytań „bez odpowiedzi” | FR-10 | `build_dataset.py verify` | ◐ |
-| T09 | Podział train/val/test po plikach | NFR-05 | `build_dataset.py split` | ◐ |
-| T10 | Baza odniesienia: BM25 vs wektory vs RRF | rozdz. 6 | `scripts/eval_retrieval.py` | ◐ |
+| T07 | Generowanie pytań PL do korpusu | FR-10, FR-11 | `data/dataset/raw.jsonl` (720 rekordów) | ✔ |
+| T08 | Weryfikacja pytań „bez odpowiedzi” | FR-10 | `data/dataset/verified.jsonl` (odrzucono 85) | ✔ |
+| T09 | Podział train/val/test po plikach | NFR-05 | `train/val/test.jsonl`, `stats.json` (2888) | ✔ |
+| T10 | Baza odniesienia: BM25 vs wektory vs RRF | rozdz. 6 | `eval/results/baseline_val.json` | ✔ |
 | T11 | Ręczny zestaw pytań do PDF | FR-03, FR-07 | `scripts/eval_manual.py` | ◐ |
 | T12 | Test ochrony kluczy i logów | NFR-04 | `tests/test_nfr04_secrets.py` | ✔ |
 | T13 | Klasyfikator bramki „czy fragment odpowiada” | FR-10 | trening + raport | ☐ |

@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 data/chroma/
 data/docs/
-data/dataset/raw.jsonl
 data/feedback.jsonl
 .env
 .streamlit/secrets.toml

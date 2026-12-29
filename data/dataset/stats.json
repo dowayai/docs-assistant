@@ -1,0 +1,29 @@
+{
+  "train": {
+    "rows": 2159,
+    "positive": 1613,
+    "kinds": {
+      "answerable": 1613,
+      "same_topic_unanswerable": 462,
+      "off_topic": 84
+    }
+  },
+  "val": {
+    "rows": 279,
+    "positive": 205,
+    "kinds": {
+      "answerable": 205,
+      "same_topic_unanswerable": 56,
+      "off_topic": 18
+    }
+  },
+  "test": {
+    "rows": 450,
+    "positive": 331,
+    "kinds": {
+      "answerable": 331,
+      "same_topic_unanswerable": 101,
+      "off_topic": 18
+    }
+  }
+}
