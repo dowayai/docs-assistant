@@ -17,7 +17,7 @@ Status: ✔ zrobione · ◐ gotowy kod, nie uruchomiono na prawdziwych danych ·
 | T11 | Ręczny zestaw pytań do PDF | FR-03, FR-07 | `scripts/eval_manual.py` | ◐ |
 | T12 | Test ochrony kluczy i logów | NFR-04 | `tests/test_nfr04_secrets.py` | ✔ |
 | T13 | Klasyfikator bramki „czy fragment odpowiada” | FR-10 | trening + raport | ☐ |
-| T14 | Reranker (gotowy vs douczony) | FR-11 | `eval/results/reranker_val.json` (gotowy ✓, douczony ☐) | ◐ |
+| T14 | Reranker (gotowy vs douczony) | FR-11 | `eval/results/reranker_val.json`, `eval/results/reranker_finetune_val.json` | ✔ |
 | T15 | Porównanie wariantów generatora (model, liczba fragmentów): jakość i czas | FR-12, PB3 | raport | ☐ |
 | T16 | Ostrzeżenie o PDF ze skanami / obrazami | FR-22 | `src/ingest.py`, `app.py` | ☐ |
 | T17 | Logowanie, pamięć czatów, izolacja danych | FR-18…FR-20, NFR-08, NFR-09 | po uzgodnieniu z promotorem | ☐ |
