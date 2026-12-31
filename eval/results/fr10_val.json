@@ -1,0 +1,436 @@
+{
+  "split": "val",
+  "n_val": 279,
+  "baseline_max_distance": {
+    "best_thr": 0.22,
+    "precision": 0.768,
+    "recall": 1.0,
+    "f1": 0.869
+  },
+  "no_ce_macro_f1": {
+    "n_features": 29,
+    "features": [
+      "bm_gap_1_2",
+      "bm_mean3",
+      "bm_mean5",
+      "bm_ratio_1_2",
+      "bm_s1",
+      "bm_s2",
+      "has_ident",
+      "ident_hit_max3",
+      "in_both_top20",
+      "ov_max3",
+      "ov_max5",
+      "ov_rrf1",
+      "ov_vec1",
+      "q_chars",
+      "q_words",
+      "rrf_gap_1_2",
+      "rrf_mean3",
+      "rrf_s1",
+      "rrf_s2",
+      "top1_agree",
+      "vec_d1",
+      "vec_d2",
+      "vec_d3",
+      "vec_d5",
+      "vec_gap_1_2",
+      "vec_gap_1_5",
+      "vec_mean3",
+      "vec_mean5",
+      "vec_std5"
+    ],
+    "metric": "macro_f1",
+    "models": {
+      "lr_bal": {
+        "thr": 0.46,
+        "oof_score": 0.6203,
+        "roc_auc": 0.7537,
+        "pr_auc": 0.8895,
+        "precision": 0.8402,
+        "recall": 0.6927,
+        "f1": 0.7594,
+        "macro_f1": 0.6351,
+        "confusion_matrix": [
+          [
+            47,
+            27
+          ],
+          [
+            63,
+            142
+          ]
+        ],
+        "refused_off_topic": "15/18",
+        "refused_same_topic": "32/56"
+      },
+      "lr": {
+        "thr": 0.67,
+        "oof_score": 0.6144,
+        "roc_auc": 0.7527,
+        "pr_auc": 0.8901,
+        "precision": 0.8105,
+        "recall": 0.7512,
+        "f1": 0.7797,
+        "macro_f1": 0.623,
+        "confusion_matrix": [
+          [
+            38,
+            36
+          ],
+          [
+            51,
+            154
+          ]
+        ],
+        "refused_off_topic": "15/18",
+        "refused_same_topic": "23/56"
+      },
+      "hgb": {
+        "thr": 0.7,
+        "oof_score": 0.6681,
+        "roc_auc": 0.839,
+        "pr_auc": 0.9294,
+        "precision": 0.8477,
+        "recall": 0.8146,
+        "f1": 0.8308,
+        "macro_f1": 0.6975,
+        "confusion_matrix": [
+          [
+            44,
+            30
+          ],
+          [
+            38,
+            167
+          ]
+        ],
+        "refused_off_topic": "15/18",
+        "refused_same_topic": "29/56"
+      }
+    }
+  },
+  "no_ce_f1": {
+    "n_features": 29,
+    "features": [
+      "bm_gap_1_2",
+      "bm_mean3",
+      "bm_mean5",
+      "bm_ratio_1_2",
+      "bm_s1",
+      "bm_s2",
+      "has_ident",
+      "ident_hit_max3",
+      "in_both_top20",
+      "ov_max3",
+      "ov_max5",
+      "ov_rrf1",
+      "ov_vec1",
+      "q_chars",
+      "q_words",
+      "rrf_gap_1_2",
+      "rrf_mean3",
+      "rrf_s1",
+      "rrf_s2",
+      "top1_agree",
+      "vec_d1",
+      "vec_d2",
+      "vec_d3",
+      "vec_d5",
+      "vec_gap_1_2",
+      "vec_gap_1_5",
+      "vec_mean3",
+      "vec_mean5",
+      "vec_std5"
+    ],
+    "metric": "f1",
+    "models": {
+      "lr_bal": {
+        "thr": 0.12,
+        "oof_score": 0.8535,
+        "roc_auc": 0.7537,
+        "pr_auc": 0.8895,
+        "precision": 0.7838,
+        "recall": 0.9902,
+        "f1": 0.875,
+        "macro_f1": 0.629,
+        "confusion_matrix": [
+          [
+            18,
+            56
+          ],
+          [
+            2,
+            203
+          ]
+        ],
+        "refused_off_topic": "15/18",
+        "refused_same_topic": "3/56"
+      },
+      "lr": {
+        "thr": 0.12,
+        "oof_score": 0.8554,
+        "roc_auc": 0.7527,
+        "pr_auc": 0.8901,
+        "precision": 0.7593,
+        "recall": 1.0,
+        "f1": 0.8632,
+        "macro_f1": 0.54,
+        "confusion_matrix": [
+          [
+            9,
+            65
+          ],
+          [
+            0,
+            205
+          ]
+        ],
+        "refused_off_topic": "9/18",
+        "refused_same_topic": "0/56"
+      },
+      "hgb": {
+        "thr": 0.37,
+        "oof_score": 0.8603,
+        "roc_auc": 0.839,
+        "pr_auc": 0.9294,
+        "precision": 0.7874,
+        "recall": 0.9756,
+        "f1": 0.8715,
+        "macro_f1": 0.6378,
+        "confusion_matrix": [
+          [
+            20,
+            54
+          ],
+          [
+            5,
+            200
+          ]
+        ],
+        "refused_off_topic": "15/18",
+        "refused_same_topic": "5/56"
+      }
+    }
+  },
+  "ce_macro_f1": {
+    "n_features": 36,
+    "features": [
+      "bm_gap_1_2",
+      "bm_mean3",
+      "bm_mean5",
+      "bm_ratio_1_2",
+      "bm_s1",
+      "bm_s2",
+      "ce_gap_1_2",
+      "ce_max5",
+      "ce_mean3",
+      "ce_mean5",
+      "ce_s1",
+      "ce_s2",
+      "ce_s3",
+      "has_ident",
+      "ident_hit_max3",
+      "in_both_top20",
+      "ov_max3",
+      "ov_max5",
+      "ov_rrf1",
+      "ov_vec1",
+      "q_chars",
+      "q_words",
+      "rrf_gap_1_2",
+      "rrf_mean3",
+      "rrf_s1",
+      "rrf_s2",
+      "top1_agree",
+      "vec_d1",
+      "vec_d2",
+      "vec_d3",
+      "vec_d5",
+      "vec_gap_1_2",
+      "vec_gap_1_5",
+      "vec_mean3",
+      "vec_mean5",
+      "vec_std5"
+    ],
+    "metric": "macro_f1",
+    "models": {
+      "lr_bal": {
+        "thr": 0.49,
+        "oof_score": 0.78,
+        "roc_auc": 0.8757,
+        "pr_auc": 0.9578,
+        "precision": 0.9345,
+        "recall": 0.7659,
+        "f1": 0.8418,
+        "macro_f1": 0.7615,
+        "confusion_matrix": [
+          [
+            63,
+            11
+          ],
+          [
+            48,
+            157
+          ]
+        ],
+        "refused_off_topic": "18/18",
+        "refused_same_topic": "45/56"
+      },
+      "lr": {
+        "thr": 0.72,
+        "oof_score": 0.7607,
+        "roc_auc": 0.8769,
+        "pr_auc": 0.9577,
+        "precision": 0.9281,
+        "recall": 0.7561,
+        "f1": 0.8333,
+        "macro_f1": 0.75,
+        "confusion_matrix": [
+          [
+            62,
+            12
+          ],
+          [
+            50,
+            155
+          ]
+        ],
+        "refused_off_topic": "18/18",
+        "refused_same_topic": "44/56"
+      },
+      "hgb": {
+        "thr": 0.62,
+        "oof_score": 0.7942,
+        "roc_auc": 0.9243,
+        "pr_auc": 0.9726,
+        "precision": 0.9031,
+        "recall": 0.8634,
+        "f1": 0.8828,
+        "macro_f1": 0.7917,
+        "confusion_matrix": [
+          [
+            55,
+            19
+          ],
+          [
+            28,
+            177
+          ]
+        ],
+        "refused_off_topic": "18/18",
+        "refused_same_topic": "37/56"
+      }
+    }
+  },
+  "ce_f1": {
+    "n_features": 36,
+    "features": [
+      "bm_gap_1_2",
+      "bm_mean3",
+      "bm_mean5",
+      "bm_ratio_1_2",
+      "bm_s1",
+      "bm_s2",
+      "ce_gap_1_2",
+      "ce_max5",
+      "ce_mean3",
+      "ce_mean5",
+      "ce_s1",
+      "ce_s2",
+      "ce_s3",
+      "has_ident",
+      "ident_hit_max3",
+      "in_both_top20",
+      "ov_max3",
+      "ov_max5",
+      "ov_rrf1",
+      "ov_vec1",
+      "q_chars",
+      "q_words",
+      "rrf_gap_1_2",
+      "rrf_mean3",
+      "rrf_s1",
+      "rrf_s2",
+      "top1_agree",
+      "vec_d1",
+      "vec_d2",
+      "vec_d3",
+      "vec_d5",
+      "vec_gap_1_2",
+      "vec_gap_1_5",
+      "vec_mean3",
+      "vec_mean5",
+      "vec_std5"
+    ],
+    "metric": "f1",
+    "models": {
+      "lr_bal": {
+        "thr": 0.23,
+        "oof_score": 0.887,
+        "roc_auc": 0.8757,
+        "pr_auc": 0.9578,
+        "precision": 0.8341,
+        "recall": 0.8829,
+        "f1": 0.8578,
+        "macro_f1": 0.7083,
+        "confusion_matrix": [
+          [
+            38,
+            36
+          ],
+          [
+            24,
+            181
+          ]
+        ],
+        "refused_off_topic": "12/18",
+        "refused_same_topic": "26/56"
+      },
+      "lr": {
+        "thr": 0.54,
+        "oof_score": 0.8819,
+        "roc_auc": 0.8769,
+        "pr_auc": 0.9577,
+        "precision": 0.8462,
+        "recall": 0.8585,
+        "f1": 0.8523,
+        "macro_f1": 0.7158,
+        "confusion_matrix": [
+          [
+            42,
+            32
+          ],
+          [
+            29,
+            176
+          ]
+        ],
+        "refused_off_topic": "12/18",
+        "refused_same_topic": "30/56"
+      },
+      "hgb": {
+        "thr": 0.45,
+        "oof_score": 0.9041,
+        "roc_auc": 0.9243,
+        "pr_auc": 0.9726,
+        "precision": 0.8664,
+        "recall": 0.9171,
+        "f1": 0.891,
+        "macro_f1": 0.7764,
+        "confusion_matrix": [
+          [
+            45,
+            29
+          ],
+          [
+            17,
+            188
+          ]
+        ],
+        "refused_off_topic": "15/18",
+        "refused_same_topic": "30/56"
+      }
+    }
+  }
+}

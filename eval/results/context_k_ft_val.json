@@ -1,0 +1,365 @@
+{
+  "mode": "ft",
+  "model": "gemini-3.5-flash-lite",
+  "stopped": null,
+  "results": [
+    {
+      "group": "pos_4_5",
+      "query": "Jak zainicjalizować obiekt ChromaClient w TypeScript, aby połączyć się z instancją Chroma na GCP?",
+      "gold_id": "38658e47b742056c1e76716d5d3dbafb7d72b236",
+      "gold_rank": 5,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 1.45,
+        "prompt_chars": 2995,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          5
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.03,
+        "prompt_chars": 5198,
+        "answer": "Aby połączyć się z instancją Chroma na GCP, należy skonfigurować obiekt `ChromaClient`, podając adres IP instancji oraz port `8000` [5]:\n\n```typescript\nimport { ChromaClient } from \"chromadb\";\n\nconst chromaClient = new ChromaClient({\n  host: \"<Your Chroma instance IP>\",\n  port: 8000,\n});\nchromaClient.heartbeat();\n```"
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Co zwraca metoda createCollection w kliencie TypeScript?",
+      "gold_id": "abe8b82e4b47cad86893e0453c6884232d0ddad2",
+      "gold_rank": 4,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.92,
+        "prompt_chars": 2558,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          4
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.2,
+        "prompt_chars": 4236,
+        "answer": "Metoda `createCollection` zwraca `Promise`, który rozstrzyga się do utworzonej kolekcji [4]."
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Jakie zapytanie tekstowe (`query_texts`) jest przekazywane do metody `query` przy przeszukiwaniu kolekcji multimodalnej w tym kodzie?",
+      "gold_id": "faf6654c61f69eb222e7e342af150cf4ae212f10",
+      "gold_rank": 5,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.86,
+        "prompt_chars": 3225,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          5
+        ],
+        "gold_cited": true,
+        "elapsed_s": 0.93,
+        "prompt_chars": 5240,
+        "answer": "Do metody `query` przy przeszukiwaniu kolekcji multimodalnej przekazywane jest zapytanie tekstowe `query_texts=[\"animals\"]` [5]."
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Jaka nazwa usługi (service name) jest domyślnie sugerowana dla Chroma w konfiguracji OpenTelemetry?",
+      "gold_id": "efa351dcf94824218a72b26c006b6d2077db4a2f",
+      "gold_rank": 5,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1,
+          2
+        ],
+        "gold_cited": false,
+        "elapsed_s": 0.82,
+        "prompt_chars": 2590,
+        "answer": "Domyślna nazwa usługi (service name) dla śledzenia OpenTelemetry to `chromadb` [1, 2]."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          1,
+          2
+        ],
+        "gold_cited": false,
+        "elapsed_s": 5.89,
+        "prompt_chars": 4170,
+        "answer": "Domyślnie sugerowaną nazwą usługi (service name) dla Chroma w konfiguracji OpenTelemetry jest `chromadb` [1, 2]."
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Jakie domyślne adresy i parametry są używane przy tworzeniu nowej instancji ChromaClient w TypeScript?",
+      "gold_id": "d6c83649095b4074f2bb255c4576cfe1e099df44",
+      "gold_rank": 5,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1,
+          3
+        ],
+        "gold_cited": false,
+        "elapsed_s": 1.24,
+        "prompt_chars": 3560,
+        "answer": "Przy tworzeniu nowej instancji `ChromaClient` w TypeScript (gdy nie podano jawnych argumentów) klient domyślnie łączy się z lokalnym backendem [1, 3]. \n\nMożna to również skonfigurować przy użyciu zmiennych środowiskowych, gdzie domyślny host to `localhost`, a domyślny port to `8000`:\n* host: `process.env.CHROMA_HOST || \"localhost\"` [1]\n* port: `process.env.CHROMA_PORT || \"8000\"` (parsowany jako liczba całkowita) [1]"
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          1,
+          5
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.0,
+        "prompt_chars": 5763,
+        "answer": "W TypeScript domyślnie `ChromaClient` jest skonfigurowany tak, aby łączyć się z serwerem Chroma pod adresem `http://localhost:8000`, korzystając z `default_tenant` oraz `default_database` [5]. \n\nMożna go również zainicjalizować, używając zmiennych środowiskowych `CHROMA_HOST` (domyślnie `\"localhost\"`) oraz `CHROMA_PORT` (domyślnie `8000`) [1]."
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Jakie metryki są obliczane dla zapytań testowych w przykładowym kodzie TypeScript w sekcji Evaluation?",
+      "gold_id": "0c3b3158134f33342143a3149ff7f6483c83309e",
+      "gold_rank": 5,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1
+        ],
+        "gold_cited": false,
+        "elapsed_s": 1.13,
+        "prompt_chars": 2824,
+        "answer": "Kluczową metryką mierzoną dla zapytań testowych jest **Recall@k**, która określa, jaki procent zapytań testowych zawiera poprawny fragment (chunk) w topowych wynikach `k` [1]."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          5
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.03,
+        "prompt_chars": 4954,
+        "answer": "W przykładowym kodzie TypeScript w sekcji Evaluation obliczane są następujące metryki dla zapytań testowych:\n* **recall** (recallAtK) [5]\n* **mrr** [5]"
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Która metoda jest wywoływana w kodzie Pythona i TypeScript, aby sprawdzić połączenie z serwerem Chroma?",
+      "gold_id": "38658e47b742056c1e76716d5d3dbafb7d72b236",
+      "gold_rank": 4,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.8,
+        "prompt_chars": 2370,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          4
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.06,
+        "prompt_chars": 4573,
+        "answer": "W kodzie Pythona i TypeScript wywoływana jest metoda `heartbeat()`, aby sprawdzić połączenie z serwerem Chroma [4]."
+      }
+    },
+    {
+      "group": "pos_4_5",
+      "query": "Jakie elementy i wywołania można monitorować za pomocą OpenLLMetry w Chroma?",
+      "gold_id": "ad56aacf93dd09608640e9c0ea1fb9458e0f860a",
+      "gold_rank": 4,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 1.36,
+        "prompt_chars": 1564,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          4
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.0,
+        "prompt_chars": 2410,
+        "answer": "Za pomocą OpenLLMetry można monitorować i śledzić wywołania (traced calls) do Chroma, OpenAI oraz innych usług [4]. Zapewnia to widoczność zapytań (queries), wywołań indeksu (index calls), a także promptów LLM oraz ich dokończeń (completions) [4]."
+      }
+    },
+    {
+      "group": "pos_1_3",
+      "query": "Co robi metoda reset() w obiekcie klienta Chroma i jakie niesie ze sobą konsekwencje?",
+      "gold_id": "d6c83649095b4074f2bb255c4576cfe1e099df44",
+      "gold_rank": 1,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1,
+          2
+        ],
+        "gold_cited": true,
+        "elapsed_s": 0.82,
+        "prompt_chars": 3234,
+        "answer": "Metoda `reset()` opróżnia i całkowicie resetuje bazę danych [1, 2]. Niesie to ze sobą destrukcyjne i nieodwracalne konsekwencje [1, 2]."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          1,
+          2,
+          5
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.03,
+        "prompt_chars": 4683,
+        "answer": "Metoda `reset()` opróżnia i całkowicie resetuje bazę danych [1, 2], usuwając wszystkie kolekcje oraz dane [5]. \n\nNiesie to ze sobą następujące konsekwencje: jest to operacja destrukcyjna i nieodwracalna [1, 2]."
+      }
+    },
+    {
+      "group": "pos_1_3",
+      "query": "W jaki sposób przekazać funkcję osadzania PerplexityEmbeddingFunction podczas pobierania istniejącej kolekcji w Chroma za pomocą TypeScriptu?",
+      "gold_id": "7b646f55a170b7cd9d2b62e566bb9b5b5891156d",
+      "gold_rank": 1,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1,
+          3
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.38,
+        "prompt_chars": 2708,
+        "answer": "Aby przekazać funkcję osadzania `PerplexityEmbeddingFunction` podczas pobierania istniejącej kolekcji w TypeScript, należy przekazać ją w obiekcie konfiguracyjnym metody `client.getCollection` w polu `embeddingFunction` [1]. \n\nPrzykład użycia:\n```typescript\nconst collectionGet = await client.getCollection({\n    name: \"name\",\n    embeddingFunction: embedder,\n});\n```\nGdzie `embedder` to zainicjalizowana instancja `PerplexityEmbeddingFunction` [1]. \n\nJeśli korzystasz ze starszej wersji klienta JS/TS (wcześniejszej niż 3.04) lub serwera (wcześniejszej niż 1.1.13), musisz podać tę samą funkcję osadzania, której użyto do utworzenia kolekcji [3]."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          1,
+          3
+        ],
+        "gold_cited": true,
+        "elapsed_s": 1.24,
+        "prompt_chars": 4083,
+        "answer": "Aby przekazać funkcję osadzania `PerplexityEmbeddingFunction` podczas pobierania istniejącej kolekcji w Chroma za pomocą TypeScriptu, należy użyć metody `client.getCollection` i przekazać ją w obiekcie konfiguracyjnym w polu `embeddingFunction` [1]. Przykład użycia:\n\n```typescript\nconst collectionGet = await client.getCollection({\n    name: \"name\",\n    embeddingFunction: embedder,\n});\n```\ngdzie `embedder` to zainicjalizowana instancja `PerplexityEmbeddingFunction` [1]. \n\n*Uwaga:* Podawanie tej samej funkcji osadzania podczas używania `getCollection` jest wymagane w przypadku korzystania ze starszych wersji klienta Chroma JS/TS (wcześniejszych niż 3.04) lub serwera (wcześniejszych niż 1.1.13) [3]."
+      }
+    },
+    {
+      "group": "pos_1_3",
+      "query": "Jakie separatury są domyślnie używane w konfiguracji RecursiveCharacterTextSplitter w przykładzie dla Pythona?",
+      "gold_id": "15357f310c8f24a8714a9a0acd716de029bf0467",
+      "gold_rank": 1,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1
+        ],
+        "gold_cited": true,
+        "elapsed_s": 0.87,
+        "prompt_chars": 2767,
+        "answer": "W przykładzie dla Pythona dla `RecursiveCharacterTextSplitter` używane są następujące separatury: `[\"\\n\\n\", \"\\n\", \". \", \" \"]` [1]."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          1
+        ],
+        "gold_cited": true,
+        "elapsed_s": 0.88,
+        "prompt_chars": 3970,
+        "answer": "W przykładzie dla Pythona dla konfiguracji `RecursiveCharacterTextSplitter` używane są następujące separatury: `[\"\\n\\n\", \"\\n\", \". \", \" \"]` [1]."
+      }
+    },
+    {
+      "group": "out_top5",
+      "query": "Do kogo można się zwrócić o pomoc w przypadku poważnego wdrożenia produkcyjnego wymagającego wysokiej dostępności i kopii zapasowych dla Chroma?",
+      "gold_id": "c5fab5c003f97581dca1d831e3d7bf8d3502337a",
+      "gold_rank": null,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.89,
+        "prompt_chars": 2379,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.92,
+        "prompt_chars": 3752,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      }
+    },
+    {
+      "group": "out_top5",
+      "query": "Jaki jest domyślny model używany dla pola embedding podczas przesyłania pliku w Chroma Cloud?",
+      "gold_id": "be390bea3b60f9fb2201d5e714826a4c6a8d470a",
+      "gold_rank": null,
+      "k3": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.86,
+        "prompt_chars": 3196,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      },
+      "k5": {
+        "refused": true,
+        "cited": [],
+        "gold_cited": false,
+        "elapsed_s": 0.73,
+        "prompt_chars": 3976,
+        "answer": "Nie znalazłem odpowiedzi w dostarczonej dokumentacji."
+      }
+    },
+    {
+      "group": "out_top5",
+      "query": "Co reprezentuje każdy węzeł drzewa w procesie chunkingu kodu?",
+      "gold_id": "65cbc54317ea0834c256484e4b2453074b560fc4",
+      "gold_rank": null,
+      "k3": {
+        "refused": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "gold_cited": false,
+        "elapsed_s": 1.19,
+        "prompt_chars": 3139,
+        "answer": "W procesie chunkingu kodu, docelowe węzły drzewa są traktowane jako jednostki atomowe, a rekursja jest zatrzymywana, gdy zostaną znalezione takie węzły [3]. Każdy taki węzeł reprezentuje określony fragment kodu źródłowego (np. definicję funkcji lub klasy), który można odzyskać za pomocą pól `start_byte` i `end_byte` [1, 2, 3]."
+      },
+      "k5": {
+        "refused": false,
+        "cited": [
+          1,
+          3
+        ],
+        "gold_cited": false,
+        "elapsed_s": 1.03,
+        "prompt_chars": 4565,
+        "answer": "W procesie chunkingu kodu węzły docelowe (takie jak definicje funkcji i klas, czyli `function_definition` i `class_definition`) są traktowane jako jednostki atomowe [1, 3]. Rekurencja jest zatrzymywana po znalezieniu takich węzłów [3]."
+      }
+    }
+  ]
+}
