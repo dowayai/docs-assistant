@@ -11,9 +11,9 @@
 | FR-07 | MUST | tests/test_rag.py, eval/ | test: test_rag.py |
 | FR-08 | MUST | scenariusz ręczny | eval/ręcznie (do wykonania) |
 | FR-09 | – | – | usunięte |
-| FR-10 | MUST | eval/ | eval/ręcznie (do wykonania) |
+| FR-10 | MUST | scripts/prepare_fr10_features.py, scripts/train_fr10.py | `eval/results/fr10_val.json` (T13 ✔, val) |
 | FR-11 | MUST | eval/ | eval/ręcznie (do wykonania) |
-| FR-12 | MUST | tests/test_config_secrets.py, eval/ | test: test_config_secrets.py |
+| FR-12 | MUST | tests/test_config_secrets.py, scripts/eval_context_k.py | test: test_config_secrets.py; `eval/results/context_k_ft_val.json` (T15 ◐) |
 | FR-13 | SHOULD | scenariusz ręczny | eval/ręcznie (do wykonania) |
 | FR-14 | SHOULD | tests, ocena ręczna | BRAK weryfikacji |
 | FR-15 | SHOULD | tests, ocena ręczna | BRAK weryfikacji |
